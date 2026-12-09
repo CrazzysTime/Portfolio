@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prompt Mester – nyers ötletből strukturált, azonnal használható AI prompt. Böngészőben fut, adatot nem küld sehova." />
+  <meta name="theme-color" content="#090d18" />
+  <title>Prompt Mester – ötletből prompt</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%23b66cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090d18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="cookie.css" />
+  <link rel="stylesheet" href="prompt-engineer.css" />
+  <script src="cookie.js" defer></script>
+  <script src="prompt-engineer.js" defer></script>
+</head>
+<body class="pe-body">
+  <div class="pe-wrap">
+    <a class="pe-back" href="index.html#projects">← Vissza a projektekhez</a>
+
+    <header class="pe-head">
+      <h1>Prompt Mester</h1>
+      <p>Írd le nyersen, mit szeretnél kérni egy AI-tól. Az oldal strukturált, másolható promptot készít belőle, és megmondja, mit érdemes még pontosítanod.</p>
+    </header>
+
+    <div class="pe-grid">
+      <form class="pe-card pe-form" id="peForm" novalidate>
+        <label for="idea">Az ötleted</label>
+        <textarea id="idea" rows="5" placeholder="Pl.: csinálj egy weboldalt a kutyaiskolámnak" required></textarea>
+        <p class="pe-error" id="ideaError" role="alert" hidden>Írj be egy ötletet, mielőtt elkészítem a promptot.</p>
+
+        <div class="pe-examples" aria-label="Példák">
+          <span>Példák:</span>
+          <button type="button" data-example="Csinálj egy weboldalt a kutyaiskolámnak">Weboldal</button>
+          <button type="button" data-example="Írj Python programot, ami átnevezi a mappában lévő képeket dátum szerint">Kód</button>
+          <button type="button" data-example="Írj egy e-mailt a főnökömnek, hogy fizetésemelést kérek">E-mail</button>
+          <button type="button" data-example="Magyarázd el, hogyan működik a Git ágkezelés">Tanulás</button>
+        </div>
+
+        <div class="pe-fields">
+          <div>
+            <label for="type">Feladat típusa</label>
+            <select id="type">
+              <option value="auto">Automatikus felismerés</option>
+              <option value="web">Weboldal / webalkalmazás</option>
+              <option value="code">Kód / program</option>
+              <option value="writing">Szöveg / levél</option>
+              <option value="learn">Magyarázat / tanulás</option>
+              <option value="analysis">Elemzés / összehasonlítás</option>
+              <option value="general">Egyéb</option>
+            </select>
+          </div>
+          <div>
+            <label for="audience">Célközönség <small>(nem kötelező)</small></label>
+            <input id="audience" type="text" placeholder="Pl.: kezdők, ügyfelek, főnököm" />
+          </div>
+          <div>
+            <label for="tone">Hangnem</label>
+            <select id="tone">
+              <option value="">Nincs megadva</option>
+              <option value="formal">Hivatalos</option>
+              <option value="friendly">Barátságos</option>
+              <option value="neutral">Semleges, tárgyilagos</option>
+              <option value="playful">Játékos</option>
+            </select>
+          </div>
+          <div>
+            <label for="format">Kimenet formátuma</label>
+            <select id="format">
+              <option value="">Nincs megadva</option>
+              <option value="code">Teljes kód, rövid magyarázattal</option>
+              <option value="steps">Lépésről lépésre</option>
+              <option value="list">Pontokba szedve</option>
+              <option value="table">Táblázat</option>
+              <option value="prose">Folyó szöveg</option>
+            </select>
+          </div>
+          <div>
+            <label for="lang">A prompt nyelve</label>
+            <select id="lang">
+              <option value="hu">Magyar</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="pe-btn" type="submit">Prompt készítése</button>
+        <p class="pe-note">Minden a böngésződben történik. A szöveged nem kerül sehova, és nem használ AI-szolgáltatást: sablonok és kulcsszavak alapján épít promptot.</p>
+      </form>
+
+      <section class="pe-card pe-result" aria-live="polite">
+        <div class="pe-result-head">
+          <h2>Elkészült prompt</h2>
+          <button class="pe-copy" id="copyBtn" type="button" disabled>Másolás</button>
+        </div>
+        <p class="pe-empty" id="empty">Itt jelenik meg a kész prompt. Írj be egy ötletet, és kattints a „Prompt készítése” gombra.</p>
+        <pre class="pe-out" id="out" hidden></pre>
+        <p class="pe-status" id="copyStatus" role="status"></p>
+
+        <div id="qBox" hidden>
+          <h3>Mit érdemes még pontosítani?</h3>
+          <p class="pe-qlead">Ezekre a kérdésekre adott válasz élesebbé teszi a promptot. Írd át a megfelelő mezőt, és készítsd el újra.</p>
+          <ol id="qList"></ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
