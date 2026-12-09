@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%23b66cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090d18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="cookie.css" />
+  <link rel="stylesheet" href="python-projects.css" />
   <script src="cookie.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -35,7 +36,7 @@
           <a class="button button-primary" href="#projects">Munkáim megtekintése <span>↘</span></a>
           <a class="text-link" href="#contact">Beszéljünk <span>↗</span></a>
         </div>
-        <div class="hero-meta"><span>01 / 03</span><span class="meta-line"></span><span>FEJLESZTŐI PORTFÓLIÓ</span></div>
+        <div class="hero-meta"><span>01 / 05</span><span class="meta-line"></span><span>FEJLESZTŐI PORTFÓLIÓ</span></div>
       </div>
       <div class="hero-art reveal" aria-label="Absztrakt kódgrafika">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -85,7 +86,7 @@
       <div class="project-list">
         <article class="project-card reveal">
           <div class="project-visual project-visual-one"><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>modern-csapat.hu</span></div><div class="mock-site"><div class="mock-nav"><b>MC.</b><span>KEZDŐLAP　 SZOLGÁLTATÁSOK　 KAPCSOLAT</span></div><div class="mock-content"><small>EGYÜTT TÖBBET ÉRHETÜNK EL</small><strong>Modern<br>Csapat<span>.</span></strong><div class="mock-button"></div></div></div></div><span class="visual-index">PROJECT / 01</span></div>
-          <div class="project-info"><div class="project-topline"><span>WEBFEJLESZTÉS</span><span>2026</span></div><h3>Modern Csapat</h3><p>Egy modern, Bootstrap-alapú bemutatkozó weboldal, animált háttérrel, navigációval és űrlapellenőrzéssel.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div><a class="project-link" rel="noreferrer">Helyi gyakorlóprojekt <span>✦</span></a></div>
+          <div class="project-info"><div class="project-topline"><span>WEBFEJLESZTÉS</span><span>2026</span></div><h3>Modern Csapat</h3><p>Egy modern, Bootstrap-alapú bemutatkozó weboldal, animált háttérrel, navigációval és űrlapellenőrzéssel.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div><a class="project-link" href="https://crazzystime.github.io/" target="_blank" rel="noreferrer">Helyi gyakorlóprojekt <span>✦</span></a></div>
         </article>
         <article class="project-card reverse reveal">
           <div class="project-visual project-visual-two"><div class="link-window"><div class="link-window-head"><span>LINK MASTER</span><span>•••</span></div><div class="link-logo">L<span>M</span></div><div class="link-lines"><i></i><i></i><i></i></div><div class="link-login">BEJELENTKEZÉS</div></div><span class="visual-index">PROJECT / 02</span></div>
@@ -96,11 +97,135 @@
           <div class="project-info"><div class="project-topline"><span>WEBES ALKALMAZÁS / PROMPT ENGINEERING</span><span>2026</span></div><h3>Prompt Mester</h3><p>Nyers ötletből strukturált, másolható AI promptot készítő eszköz. Felismeri a feladat típusát, felépíti a promptot, és megmondja, mit érdemes még pontosítani. Teljesen a böngészőben fut.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Prompt engineering</span></div><a class="project-link" href="prompt-engineer.html">Kipróbálom <span>↗</span></a></div>
         </article>
       </div>
+      <div class="py-category">
+        <div class="section-heading reveal"><div><p class="mini-label">KIMÁSOLHATÓ SCRIPTEK</p><h2>Python<br><span class="gradient-text">projektjeim.</span></h2></div><p class="heading-note">Kisebb Python programok, amelyeket egy kattintással kimásolhatsz és futtathatsz a gépeden.</p></div>
+        <div class="py-grid">
+          <article class="py-card reveal">
+            <div class="py-win">
+              <div class="py-win-bar"><span class="py-dots"><i></i><i></i><i></i></span><span class="py-file">kocka_game.py</span><span class="py-lines">43 sor</span></div>
+              <pre class="py-pre"><code id="code-kocka"><span class="t-k">import</span> tkinter <span class="t-k">as</span> tk
+<span class="t-k">import</span> random
+
+window = tk.Tk()
+window.title(<span class="t-s">"Snake Game"</span>)
+
+canvas = tk.Canvas(window, width=<span class="t-n">1920</span>, height=<span class="t-n">1080</span>, bg=<span class="t-s">"black"</span>)
+canvas.pack()
+
+player = canvas.create_rectangle(<span class="t-n">140</span>, <span class="t-n">130</span>, <span class="t-n">200</span>, <span class="t-n">180</span>, fill=<span class="t-s">"blue"</span>)
+ball = canvas.create_oval(<span class="t-n">300</span>, <span class="t-n">200</span>, <span class="t-n">340</span>, <span class="t-n">240</span>, fill=<span class="t-s">"red"</span>)
+text = canvas.create_text(<span class="t-n">790</span>, <span class="t-n">40</span>, text=<span class="t-s">"Points: 0"</span>, fill=<span class="t-s">"blue"</span>, font=(<span class="t-s">"Comic sans"</span>, <span class="t-n">25</span>))
+
+score = <span class="t-n">0</span>
+
+<span class="t-k">def</span> check_collision():
+    <span class="t-k">global</span> score
+
+    x1, y1, x2, y2 = canvas.bbox(player)
+
+    <span class="t-k">if</span> ball in canvas.find_overlapping(x1, y1, x2, y2):
+        score += <span class="t-n">2</span>
+        canvas.itemconfig(text, text=<span class="t-s">f"Score: {score}"</span>)
+
+        new_x = random.randint(<span class="t-n">0</span>, <span class="t-n">700</span>)
+        new_y = random.randint(<span class="t-n">0</span>, <span class="t-n">400</span>)
+        canvas.coords(ball, new_x, new_y, new_x + <span class="t-n">40</span>, new_y + <span class="t-n">40</span>)
+
+<span class="t-k">def</span> move_player(event):
+    <span class="t-k">if</span> event.keysym == <span class="t-s">"Left"</span>:
+        canvas.move(player, -<span class="t-n">20</span>, <span class="t-n">0</span>)
+    <span class="t-k">elif</span> event.keysym == <span class="t-s">"Right"</span>:
+        canvas.move(player, <span class="t-n">20</span>, <span class="t-n">0</span>)
+    <span class="t-k">elif</span> event.keysym == <span class="t-s">"Up"</span>:
+        canvas.move(player, <span class="t-n">0</span>, -<span class="t-n">20</span>)
+    <span class="t-k">elif</span> event.keysym == <span class="t-s">"Down"</span>:
+        canvas.move(player, <span class="t-n">0</span>, <span class="t-n">20</span>)
+
+    check_collision()
+
+window.bind(<span class="t-s">"&lt;Key&gt;"</span>, move_player)
+
+window.mainloop()
+</code></pre>
+            </div>
+            <div class="py-body">
+              <div class="py-meta"><span class="py-num">01</span><span>JÁTÉK · TKINTER</span></div>
+              <h3>Kocka game</h3>
+              <p>Egyszerű Tkinter játék: a kék kockát a nyílbillentyűkkel irányítod, és összegyűjtöd a piros labdát. Minden találat 2 pontot ér, a labda új helyre ugrik.</p>
+              <div class="py-tags"><span>Python</span><span>Tkinter</span><span>random</span></div>
+              <div class="py-actions"><button type="button" class="py-toggle" aria-expanded="false" aria-controls="code-kocka">Teljes kód</button><button type="button" class="py-copy" data-copy-code="code-kocka" aria-live="polite">Másolás</button></div>
+            </div>
+          </article>
+          <article class="py-card reveal">
+            <div class="py-win">
+              <div class="py-win-bar"><span class="py-dots"><i></i><i></i><i></i></span><span class="py-file">file_creator.py</span><span class="py-lines">34 sor</span></div>
+              <pre class="py-pre"><code id="code-creator"><span class="t-k">import</span> os
+
+desktop = os.path.join(os.path.expanduser(<span class="t-s">"~"</span>), <span class="t-s">"Desktop"</span>)
+
+answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozni egy csomagot? (igen/nem): "</span>).lower()
+
+<span class="t-k">if</span> answer == <span class="t-s">"igen"</span>:
+    folder = os.path.join(desktop, <span class="t-s">"NEW"</span>)
+    os.makedirs(folder, exist_ok=<span class="t-k">True</span>)
+
+    file_path = os.path.join(folder, <span class="t-s">"NEW2.txt"</span>)
+
+    <span class="t-k">with</span> <span class="t-f">open</span>(file_path, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
+        file.write(<span class="t-s">"Ez az első automatikusan létrehozott fájlom!"</span>)
+
+    <span class="t-f">print</span>(<span class="t-s">"A csomag sikeresen létrejött!"</span>)
+
+    open_file = <span class="t-f">input</span>(<span class="t-s">"Szeretnéd megnyitni a TXT fájlt? (igen/nem): "</span>).lower()
+
+    <span class="t-k">if</span> open_file == <span class="t-s">"igen"</span>:
+        os.startfile(file_path)
+        <span class="t-f">print</span>(<span class="t-s">"Fájl megnyitva!"</span>)
+
+    <span class="t-k">elif</span> open_file == <span class="t-s">"nem"</span>:
+        <span class="t-f">print</span>(<span class="t-s">"Nem nyitottuk meg a fájlt."</span>)
+
+    <span class="t-k">else</span>:
+        <span class="t-f">print</span>(<span class="t-s">"Érvénytelen válasz!"</span>)
+
+<span class="t-k">elif</span> answer == <span class="t-s">"nem"</span>:
+    <span class="t-f">print</span>(<span class="t-s">"Nem hoztunk létre csomagot."</span>)
+
+<span class="t-k">else</span>:
+    <span class="t-f">print</span>(<span class="t-s">"Érvénytelen válasz!"</span>)
+</code></pre>
+            </div>
+            <div class="py-body">
+              <div class="py-meta"><span class="py-num">02</span><span>AUTOMATIZÁLÁS · KONZOL</span></div>
+              <h3>File creator</h3>
+              <p>Kis konzolos program: kérésedre létrehoz egy NEW mappát az Asztalon egy TXT fájllal, és ha szeretnéd, meg is nyitja.</p>
+              <div class="py-tags"><span>Python</span><span>os</span><span>Fájlkezelés</span></div>
+              <div class="py-actions"><button type="button" class="py-toggle" aria-expanded="false" aria-controls="code-creator">Teljes kód</button><button type="button" class="py-copy" data-copy-code="code-creator" aria-live="polite">Másolás</button></div>
+            </div>
+          </article>
+          <!-- Új script: a code-soon blokkba másold a kódot, a "soon" osztályt és a disabled attribútumokat töröld, a Másolás gombhoz add: data-copy-code="code-soon" -->
+          <article class="py-card soon reveal">
+            <div class="py-win">
+              <div class="py-win-bar"><span class="py-dots"><i></i><i></i><i></i></span><span class="py-file">hamarosan.py</span><span class="py-lines">2 sor</span></div>
+              <pre class="py-pre"><code id="code-soon"><span class="t-c"># Hamarosan...</span>
+<span class="t-c"># Ide kerül a következő Python script.</span>
+</code></pre>
+            </div>
+            <div class="py-body">
+              <div class="py-meta"><span class="py-num">03</span><span>KÉSZÜL</span></div>
+              <h3>Hamarosan...</h3>
+              <p>Újabb Python projekt készül. Ide kerül majd a következő kimásolható script.</p>
+              <div class="py-tags"><span>Python</span></div>
+              <div class="py-actions"><button type="button" class="py-toggle" disabled aria-expanded="false" aria-controls="code-soon">Teljes kód</button><button type="button" class="py-copy" disabled>Másolás</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="journey section">
       <div class="container journey-inner">
-        <div class="section-label reveal"><span>04</span> / A KÖVETKEZŐ LÉPÉS</div>
+        <div class="journey-side reveal"><div class="section-label"><span>04</span> / A KÖVETKEZŐ LÉPÉS</div><ul class="goal-list" aria-label="Következő céljaim"><li class="done"><b>Első projektek publikálása</b><small>GITHUB PAGES · KÉSZ</small></li><li class="now"><b>JavaScript elmélyítése</b><small>FOLYAMATBAN</small></li><li><b>Összetettebb Python programok</b><small>KÖVETKEZŐ</small></li><li><b>Saját domain a portfóliónak</b><small>TERV</small></li></ul></div>
         <div class="journey-content reveal"><p class="mini-label">A FEJLŐDÉS NEM ÁLL MEG</p><h2>Ez még csak<br><span class="gradient-text">a kezdet.</span></h2><p>A célom, hogy egyre összetettebb projekteket készítsek, elmélyítsem a JavaScript- és Python-tudásomat, és idővel teljes értékű fejlesztővé váljak.</p><div class="journey-line"><span></span><span></span><span></span><span></span></div><div class="journey-labels"><span>ALAPOK</span><span>GYAKORLÁS</span><span>ÖNÁLLÓ PROJEKTEK</span><span>FEJLŐDÉS</span></div></div>
       </div>
     </section>
