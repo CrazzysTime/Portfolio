@@ -37,7 +37,7 @@
     b.setAttribute('aria-label', 'Süti és adatvédelmi beállítások');
     b.innerHTML = `
       <h2>🍪 Adatvédelmi beállítások</h2>
-      <p>Az oldal működéséhez nem használunk követő sütiket. A betűtípusokat a Google Fonts szolgáltatásból töltjük be, ehhez a hozzájárulásodat kérjük. Részletek: <a href="adatkezeles.html">Adatkezelési tájékoztató</a>.</p>
+      <p>Az oldal működéséhez nem használunk követő sütiket. A betűtípusokat a Google Fonts szolgáltatásból töltjük be, ehhez a hozzájárulásodat kérjük. Részletek: <a href="adatkezeles">Adatkezelési tájékoztató</a>.</p>
       <div class="ck-panel${openSettings ? ' open' : ''}">
         <div class="ck-row"><div><strong>Szükséges</strong><span>A döntésed megjegyzése a böngésződben (localStorage). Mindig aktív.</span></div><input type="checkbox" checked disabled aria-label="Szükséges"></div>
         <div class="ck-row"><div><strong>Külső szolgáltatások</strong><span>Google Fonts betűtípusok (Google Ireland Limited). A látogatás IP-címe a Google-höz kerül.</span></div><input type="checkbox" id="ck-ext" ${current && current.external ? 'checked' : ''} aria-label="Külső szolgáltatások"></div>
