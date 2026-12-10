@@ -180,3 +180,36 @@ document.querySelector("#year").textContent = new Date().getFullYear();
     }
   });
 })();
+
+// Játékidő felszámláló animáció
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const duration = 9900; // az animáció hossza ezredmásodpercben
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+
+      const end = Number(target.dataset.hours);
+      let start = null;
+
+      const step = (time) => {
+        start ??= time;
+        const progress = Math.min((time - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // a végén lelassul
+        target.textContent = Math.round(end * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll(".game-body strong").forEach((el) => {
+    el.dataset.hours = el.textContent;
+    el.textContent = "0";
+    observer.observe(el);
+  });
+})();
