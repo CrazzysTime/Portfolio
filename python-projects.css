@@ -139,3 +139,44 @@ body.py-modal-open{overflow:hidden}
 .py-modal-code::-webkit-scrollbar-thumb:hover{
   background:#50617c;
 }
+
+/* ---------- Játékaim ---------- */
+.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.game-card{overflow:hidden;background:rgba(16,24,40,.55);border:1px solid var(--line,rgba(160,180,215,.18));border-radius:12px}
+.game-card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.game-img img{transition:transform .35s}
+
+@media(hover:hover){
+  .game-card:hover{
+    transform:translateY(-15px);
+    border-color:rgba(104,224,223,.4);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .game-card:hover img{transform:scale(1.08)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .game-card,.game-img img{transition:none}
+}
+
+.game-img{position:relative;display:grid;place-items:center;aspect-ratio:16/9;font-size:34px;background:linear-gradient(135deg,#18253a,#27264a)}
+.game-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.game-body{padding:16px}
+.game-body h3{margin:0 0 6px;font-size:17px}
+.game-body p{margin:0;color:var(--muted,#9aa7bc);font-size:13px}
+.game-body strong{color:var(--cyan,#68e0df);font-size:20px}
+@media(max-width:1000px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.game-grid{grid-template-columns:1fr}}
+
+/* ---------- Popup javítás (mobil) ---------- */
+.py-modal{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overscroll-behavior:contain}
+.py-modal-panel{justify-self:center;align-self:center;min-width:0;min-height:0;max-height:100%}
+.py-modal-head>div{min-width:0}
+.py-modal-code{flex:1 1 auto;min-width:0;min-height:0;max-height:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){
+  .py-modal{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .py-modal-panel{max-height:100%}
+  .py-modal-code{max-height:none;margin:12px 0}
+}
+
+@media(min-width:601px) and (max-width:900px){.nav-links{gap:12px;font-size:11px;white-space:nowrap}.nav .brand>span:last-child{display:none}}
