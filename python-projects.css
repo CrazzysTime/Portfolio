@@ -358,25 +358,12 @@ body.py-modal-open{overflow:hidden}
   margin-bottom: 13px;
 }
 
-.game-achievement {
-  display: block;
-
-  height: 9px;
-  width: 85%;
-
-  margin: 13px 0;
-
-  border-bottom: 1px solid rgba(170,185,220,0.4);
-  border-radius: 50%;
-  transform: skewX(-20deg);
-}
-
-.game-achievement:nth-child(3) {
-  width: 65%;
-}
-
-.game-achievement:nth-child(4) {
-  width: 95%;
+.game-achievements ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c4cde0;
 }
 
 /* FOOTER */
@@ -512,3 +499,8 @@ body.py-modal-open{overflow:hidden}
 .game-focus-card.active .game-body h3 {
   color: #91aaff;
 }
+
+/* Játék popup: alacsony kijelzőn is görgethető */
+.game-modal-panel{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.game-card:focus-visible,.game-focus-card:focus-visible,.game-modal-close:focus-visible{outline:2px solid #68e0df;outline-offset:3px}
+.py-card.reveal{transition:opacity .7s,transform .25s,border-color .25s,box-shadow .25s}
