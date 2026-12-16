@@ -1,4 +1,3 @@
-
 /* ---------- Mobil navigáció ---------- */
 
 const menuButton = document.querySelector(".menu-toggle");
@@ -18,6 +17,7 @@ if (menuButton && navLinks) {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
       menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Menü megnyitása");
     });
   });
 }
@@ -246,7 +246,7 @@ if (yearElement) {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const duration = 9900;
+  const duration = 2000;
 
   document.querySelectorAll(".game-body strong").forEach((element) => {
     const end = Number(element.textContent.trim());
@@ -369,7 +369,7 @@ if (yearElement) {
 
     // Játékidő animáció
     function animateCounter(element, end) {
-        const duration = 9900;
+        const duration = 2000;
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             element.textContent = end;
@@ -507,6 +507,15 @@ if (yearElement) {
     // Eredeti játék kártyák kattintása
     gameCards.forEach((card, index) => {
         card.style.cursor = "pointer";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openGameModal(index);
+            }
+        });
 
         card.addEventListener("click", () => {
             openGameModal(index);
@@ -531,3 +540,23 @@ if (yearElement) {
     });
 
 })();
+
+/* ---------- Tab billentyű a nyitott popupon belül marad ---------- */
+
+document.addEventListener("keydown", (event) => {
+  const modal = document.querySelector(".py-modal.is-open, .game-modal:not([hidden])");
+  if (event.key !== "Tab" || !modal) return;
+
+  const items = [...modal.querySelectorAll("button:not([disabled])")];
+  const first = items[0];
+  const last = items[items.length - 1];
+  const outside = !modal.contains(document.activeElement);
+
+  if (event.shiftKey && (outside || document.activeElement === first)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (outside || document.activeElement === last)) {
+    event.preventDefault();
+    first.focus();
+  }
+});
