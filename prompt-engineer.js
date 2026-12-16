@@ -1,279 +1,159 @@
 (() => {
   const $ = (s) => document.querySelector(s);
-
-  // ---------- Szövegek nyelvenként ----------
-  const L = {
-    hu: {
-      objective: "Teljesítsd az alábbi feladatot. Az eredeti szándékon ne változtass, és ne adj hozzá olyan funkciót vagy terjedelmet, amit nem kértem.",
-      audience: "Célközönség",
-      tone: "Hangnem",
-      unspecified: "nincs megadva. Válassz ésszerű alapértéket, és egy mondatban jelezd, mit feltételeztél.",
-      tones: { formal: "hivatalos", friendly: "barátságos", neutral: "semleges, tárgyilagos", playful: "játékos" },
-      formats: {
-        code: "Teljes, működő kód egyértelműen elnevezett blokkokban, utána rövid magyarázat.",
-        steps: "Számozott, lépésről lépésre haladó válasz.",
-        list: "Tömör, pontokba szedett válasz.",
-        table: "Táblázat az összehasonlítható adatokhoz, utána rövid összegzés.",
-        prose: "Folyó, jól tagolt szöveg, felesleges lista nélkül."
-      },
-      common: [
-        "Az én szándékomat tartsd meg, ne találj ki kéretlen funkciókat vagy részeket.",
-        "Ha valami lényeges hiányzik, jelezd a feltételezésedet egy mondatban, ne találgass csendben.",
-        "Egyszerű, közvetlen nyelven írj, töltelék nélkül."
+  // Minden szöveg "magyar|angol" formában van
+  const TYPES = {
+    web: {
+      name: "Weboldal", re: /weboldal|honlap|web|html|css|landing|portf[óo]li/i,
+      role: "Tapasztalt webfejlesztő és UI-tervező vagy.|You are an experienced web developer and UI designer.",
+      qs: [
+        ["Mi az oldal fő célja?|Main goal of the site", "bemutatkozás|introduce myself or my business;érdeklődők gyűjtése|collect enquiries;termékek eladása|sell products"],
+        ["Milyen részek legyenek rajta?|Sections to include", "kezdőlap, rólunk, árak, kapcsolat|home, about, prices, contact;egyetlen görgethető oldal|a single scrolling page"],
+        ["Milyen stílust szeretnél?|Visual style", "letisztult és világos|clean and light;sötét és modern|dark and modern;játékos, színes|playful and colorful"],
+        ["Mivel készüljön?|Technology", "sima HTML, CSS, JavaScript|plain HTML, CSS, JavaScript;React|React;WordPress|WordPress"]
       ],
-      langRule: "A választ magyarul add.",
-      approachTitle: "Haladj ebben a sorrendben:",
-      types: {
-        web: {
-          role: "Tapasztalt webfejlesztő és UI-tervező.",
-          rules: ["Reszponzív felépítés (mobil, tablet, asztali).", "Szemantikus HTML, jó kontraszt, billentyűzettel is használható.", "Ahol nincs valódi tartalom, használj jól jelölt helyőrzőt."],
-          steps: ["Foglald össze röviden az oldal célját és a szekciókat.", "Javasolj egyszerű elrendezést és színpalettát.", "Írd meg a teljes kódot.", "Adj rövid útmutatót a futtatáshoz vagy publikáláshoz."],
-          format: "code",
-          q: "Milyen technológiával készüljön? (pl. sima HTML/CSS/JS, React, WordPress)"
-        },
-        code: {
-          role: "Tapasztalt szoftverfejlesztő és kódellenőr.",
-          rules: ["Olvasható, kommentezett, működő kód.", "Kezeld a hibás bemenetet és a szélső eseteket.", "Ne használj fölösleges külső függőséget."],
-          steps: ["Fogalmazd meg a feladatot és a bemenet/kimenet formátumát.", "Vázold a megoldás lépéseit.", "Írd meg a kódot.", "Mutass egy rövid használati példát."],
-          format: "code",
-          q: "Milyen programozási nyelven és környezetben kell működnie?"
-        },
-        writing: {
-          role: "Tapasztalt szövegíró és szerkesztő.",
-          rules: ["Világos felépítés: nyitás, lényeg, zárás.", "A hangnem következetes legyen."],
-          steps: ["Állapítsd meg a szöveg célját és az olvasót.", "Írd meg a szöveg első változatát.", "Olvasd át, és rövidítsd, ahol lehet."],
-          format: "prose",
-          q: "Milyen hosszú legyen a szöveg, és milyen konkrét adatokat tartalmazzon?"
-        },
-        learn: {
-          role: "Türelmes tanár, aki érthetően magyaráz.",
-          rules: ["Kezdd a lényeggel, a szakszavakat mondd el egyszerűen.", "Használj hétköznapi hasonlatot vagy példát."],
-          steps: ["Add meg a fogalom lényegét 2–3 mondatban.", "Magyarázd el lépésenként, hogyan működik.", "Mutass egy konkrét példát.", "Zárd egy rövid ellenőrző kérdéssel."],
-          format: "steps",
-          q: "Milyen szinten vagy most a témában? (teljesen kezdő, haladó)"
-        },
-        analysis: {
-          role: "Alapos, pártatlan elemző.",
-          rules: ["Különítsd el a tényeket a véleménytől.", "Jelezd, ha valamire nincs elég adat."],
-          steps: ["Határozd meg a szempontokat.", "Vesd össze a lehetőségeket ezek mentén.", "Foglald össze a következtetést indoklással."],
-          format: "table",
-          q: "Milyen szempontok a legfontosabbak az értékeléshez?"
-        },
-        general: {
-          role: "Segítőkész, pontos asszisztens.",
-          rules: [],
-          steps: ["Értsd meg, mi a kért eredmény.", "Készítsd el a választ.", "Ellenőrizd, hogy minden kért elem benne van-e."],
-          format: "list",
-          q: "Mire fogod használni az eredményt?"
-        }
-      },
-      qAudience: "Ki fogja olvasni vagy használni az eredményt? (célközönség)",
-      qTone: "Milyen hangnemet szeretnél? (pl. hivatalos, barátságos)",
-      qFormat: "Milyen formában kéred a választ? (pl. kód, táblázat, lépések)"
+      must: "Legyen mobilbarát és billentyűzettel is használható.|Make it mobile friendly and keyboard accessible.",
+      out: "Teljes, futtatható kód fájlonként, utána rövid útmutató.|Complete runnable code, file by file, then short instructions."
     },
-    en: {
-      objective: "Complete the task below. Keep my original intent and do not add features or scope I did not ask for.",
-      audience: "Audience",
-      tone: "Tone",
-      unspecified: "not specified. Choose a sensible default and state in one sentence what you assumed.",
-      tones: { formal: "formal", friendly: "friendly", neutral: "neutral and objective", playful: "playful" },
-      formats: {
-        code: "Complete, working code in clearly labeled blocks, followed by a short explanation.",
-        steps: "A numbered, step-by-step answer.",
-        list: "A concise answer in bullet points.",
-        table: "A table for comparable data, followed by a short summary.",
-        prose: "Well-structured flowing text without unnecessary lists."
-      },
-      common: [
-        "Preserve my intent. Do not invent unrequested features or sections.",
-        "If something important is missing, state your assumption in one sentence instead of guessing silently.",
-        "Write in clear, direct language with no filler."
+    code: {
+      name: "Program", re: /k[óo]d|program|script|python|java|f[üu]ggv[ée]ny|bug|api\b/i,
+      role: "Tapasztalt szoftverfejlesztő vagy.|You are an experienced software engineer.",
+      qs: [
+        ["Milyen nyelven készüljön?|Programming language", "Python|Python;JavaScript|JavaScript;C#|C#"],
+        ["Mit kap bemenetként, és mit adjon vissza?|Input and expected output", ""],
+        ["Hol fog futni?|Where will it run?", "Windows|Windows;böngésző|browser;Linux szerver|Linux server"],
+        ["Mennyire értesz hozzá?|My skill level", "kezdő vagyok|beginner;középhaladó|intermediate"]
       ],
-      langRule: "Reply in English.",
-      approachTitle: "Work in this order:",
-      types: {
-        web: {
-          role: "Experienced web developer and UI designer.",
-          rules: ["Responsive layout (mobile, tablet, desktop).", "Semantic HTML, sufficient contrast, keyboard-navigable.", "Use clearly marked placeholders where real content is missing."],
-          steps: ["Briefly restate the site's purpose and list its sections.", "Propose a simple layout and color palette.", "Write the complete code.", "Give short instructions for running or deploying it."],
-          format: "code",
-          q: "Which tech stack should it use? (e.g. plain HTML/CSS/JS, React, WordPress)"
-        },
-        code: {
-          role: "Experienced software engineer and code reviewer.",
-          rules: ["Readable, commented, working code.", "Handle invalid input and edge cases.", "Avoid unnecessary dependencies."],
-          steps: ["Restate the task and the input/output format.", "Outline the solution steps.", "Write the code.", "Show a short usage example."],
-          format: "code",
-          q: "Which programming language and environment must it run in?"
-        },
-        writing: {
-          role: "Experienced copywriter and editor.",
-          rules: ["Clear structure: opening, main point, closing.", "Keep the tone consistent."],
-          steps: ["Identify the purpose of the text and the reader.", "Write a first version.", "Re-read it and tighten where possible."],
-          format: "prose",
-          q: "How long should it be, and which concrete details must it include?"
-        },
-        learn: {
-          role: "Patient teacher who explains clearly.",
-          rules: ["Start with the core idea and explain jargon simply.", "Use an everyday analogy or example."],
-          steps: ["State the core idea in 2–3 sentences.", "Explain step by step how it works.", "Show one concrete example.", "End with a short check question."],
-          format: "steps",
-          q: "What is your current level on this topic? (complete beginner, intermediate)"
-        },
-        analysis: {
-          role: "Thorough, impartial analyst.",
-          rules: ["Separate facts from opinion.", "Flag where there is not enough data."],
-          steps: ["Define the criteria.", "Compare the options against them.", "Summarize the conclusion with reasoning."],
-          format: "table",
-          q: "Which criteria matter most for the evaluation?"
-        },
-        general: {
-          role: "Helpful, precise assistant.",
-          rules: [],
-          steps: ["Work out what result is wanted.", "Produce the answer.", "Check that every requested element is included."],
-          format: "list",
-          q: "What will you use the result for?"
-        }
-      },
-      qAudience: "Who will read or use the result? (audience)",
-      qTone: "Which tone do you want? (e.g. formal, friendly)",
-      qFormat: "In what format do you want the answer? (e.g. code, table, steps)"
+      must: "Kezeld a hibás bemenetet, és ne törölj vagy írj felül adatot figyelmeztetés nélkül.|Handle invalid input and never delete or overwrite data without warning.",
+      out: "Teljes kód kommentekkel, futtatási lépések és egy példa.|Complete commented code, steps to run it and one example."
+    },
+    text: {
+      name: "Szöveg", re: /e-?mail|lev[ée]l|cikk|poszt|sz[öo]veg|blog|bemutatkoz|write|letter/i,
+      role: "Tapasztalt szövegíró vagy.|You are an experienced writer.",
+      qs: [
+        ["Kinek szól?|Who is it for?", "főnökömnek|my manager;ügyfélnek|a customer;követőimnek|my followers"],
+        ["Mit szeretnél elérni vele?|What should it achieve?", ""],
+        ["Milyen hangnemben?|Tone", "hivatalos|formal;barátságos|friendly;határozott, de udvarias|firm but polite"],
+        ["Milyen hosszú legyen?|Length", "rövid, legfeljebb 100 szó|short, up to 100 words;kb. fél oldal|about half a page"]
+      ],
+      must: "Ne találj ki adatot; a hiányzó részeket jelöld [szögletes zárójellel].|Do not invent facts; mark missing details with [square brackets].",
+      out: "Kész, azonnal elküldhető szöveg.|A finished text that is ready to send."
+    },
+    learn: {
+      name: "Tanulás", re: /magyar[áa]z|tanul|meg[ée]rt|hogyan m[űu]k|explain|learn/i,
+      role: "Türelmes, érthetően magyarázó tanár vagy.|You are a patient teacher who explains clearly.",
+      qs: [
+        ["Mennyit tudsz már a témáról?|What I already know", "teljesen kezdő vagyok|complete beginner;az alapokat ismerem|I know the basics"],
+        ["Mire szeretnéd használni?|Why I am learning it", "dolgozatra, vizsgára|for a test or exam;saját projekthez|for my own project"],
+        ["Hogyan tanulsz a legjobban?|How I learn best", "példákon keresztül|through examples;lépésről lépésre|step by step;gyakorlófeladatokkal|with exercises"]
+      ],
+      must: "A szakszavakat magyarázd el, amikor először használod.|Explain each technical term the first time you use it.",
+      out: "Rövid lényeg, magyarázat, példa, végül egy ellenőrző kérdés.|Core idea, explanation, example, then one check question."
+    },
+    other: {
+      name: "Egyéb",
+      role: "Segítőkész, pontos asszisztens vagy.|You are a helpful, precise assistant.",
+      qs: [
+        ["Mi legyen a végeredmény?|Desired result", "ötletlista|a list of ideas;összehasonlítás|a comparison;terv|a plan"],
+        ["Mit kell tudnia az AI-nak a helyzetedről?|Background", ""],
+        ["Mit kerüljön?|What to avoid", ""]
+      ],
+      must: "Válaszd külön a tényeket és a feltételezéseket.|Separate facts from assumptions.",
+      out: "Jól tagolt, tömör válasz.|A concise, well organized answer."
     }
   };
 
-  // ---------- Típusfelismerés ----------
-  const RULES = [
-    ["web", /weboldal|honlap|website|web ?app|webshop|landing|html|css|portf[óo]li/i],
-    ["code", /k[óo]d|script|program|python|javascript|f[üu]ggv[ée]ny|function|\bbug\b|\bhiba\b|\bapi\b|algoritmus|\bcode\b/i],
-    ["writing", /e-?mail|lev[ée]l|cikk|poszt|\bpost\b|sz[öo]veg|blog|essz[ée]|\bwrite\b|letter|bemutatkoz/i],
-    ["analysis", /elemz|[öo]sszehasonl|analy|compare|[ée]rt[ée]kel|\breview\b/i],
-    ["learn", /magyar[áa]z|tanul|meg[ée]rt|explain|learn|oktat|teach|hogyan m[űu]k/i]
-  ];
-  const detect = (text) => {
-    for (const [type, re] of RULES) if (re.test(text)) return type;
-    return "general";
-  };
+  let lang = 0, picked = null, shown = null, answers = {};
+  const tr = (s) => s.split("|")[lang];
+  const hu = (s) => s.split("|")[0];
+  const idea = $("#idea"), out = $("#out"), copy = $("#copy");
+  const current = () => picked || Object.keys(TYPES).find((k) => TYPES[k].re?.test(idea.value)) || "other";
 
-  // ---------- Prompt építése ----------
-  function build({ idea, type, audience, tone, format, lang }) {
-    const t = L[lang];
-    const kind = type === "auto" ? detect(idea) : type;
-    const spec = t.types[kind];
-
-    const context = [
-      `- ${t.audience}: ${audience || t.unspecified}`,
-      `- ${t.tone}: ${tone ? t.tones[tone] : t.unspecified}`
-    ].join("\n");
-
-    const constraints = [...t.common, ...spec.rules, t.langRule].map((r) => `- ${r}`).join("\n");
-    const steps = spec.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
-    const fmt = t.formats[format || spec.format];
-
-    const prompt =
-`<role>
-${spec.role}
-</role>
-
-<objective>
-${t.objective}
-
-${idea}
-</objective>
-
-<context>
-${context}
-</context>
-
-<constraints>
-${constraints}
-</constraints>
-
-<approach>
-${t.approachTitle}
-${steps}
-</approach>
-
-<output_format>
-${fmt}
-</output_format>`;
-
-    // Pontosító kérdések: csak ami hiányzik, legfeljebb 4
-    const qs = [];
-    if (idea.length < 90) qs.push(spec.q);
-    if (!audience) qs.push(t.qAudience);
-    if (!tone) qs.push(t.qTone);
-    if (!format) qs.push(t.qFormat);
-
-    return { prompt, questions: qs.slice(0, 4) };
+  function make(tag, props) {
+    return Object.assign(document.createElement(tag), props);
   }
 
-  // ---------- Felület ----------
-  const form = $("#peForm");
-  const ideaEl = $("#idea");
-  const out = $("#out");
-  const empty = $("#empty");
-  const copyBtn = $("#copyBtn");
-  const status = $("#copyStatus");
-  const qBox = $("#qBox");
-  const qList = $("#qList");
-  const err = $("#ideaError");
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const idea = ideaEl.value.trim();
-    if (!idea) {
-      err.hidden = false;
-      ideaEl.setAttribute("aria-invalid", "true");
-      ideaEl.focus();
-      return;
-    }
-    err.hidden = true;
-    ideaEl.removeAttribute("aria-invalid");
-
-    const { prompt, questions } = build({
-      idea,
-      type: $("#type").value,
-      audience: $("#audience").value.trim(),
-      tone: $("#tone").value,
-      format: $("#format").value,
-      lang: $("#lang").value
-    });
-
-    out.textContent = prompt;
-    out.hidden = false;
-    empty.hidden = true;
-    copyBtn.disabled = false;
-    status.textContent = "";
-
-    qList.innerHTML = "";
-    questions.forEach((q) => {
-      const li = document.createElement("li");
-      li.textContent = q;
-      qList.appendChild(li);
-    });
-    qBox.hidden = questions.length === 0;
+  Object.entries(TYPES).forEach(([key, t]) => {
+    const b = make("button", { type: "button", textContent: t.name });
+    b.dataset.type = key;
+    b.onclick = () => { picked = key; update(); };
+    $("#types").append(b);
   });
 
-  document.querySelectorAll("[data-example]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      ideaEl.value = btn.dataset.example;
-      err.hidden = true;
-      ideaEl.focus();
-    });
-  });
+  function renderQuestions(key) {
+    shown = key;
+    $("#questions").replaceChildren(...TYPES[key].qs.map(([q, chips], i) => {
+      const id = key + i;
+      const box = make("div", { className: "pm-q" });
+      const input = make("input", { id, value: answers[id] || "", placeholder: "Nem kötelező" });
+      const row = make("div", { className: "pm-chips" });
+      input.oninput = () => { answers[id] = input.value; update(); };
+      chips.split(";").filter(Boolean).forEach((c) => {
+        const b = make("button", { type: "button", textContent: hu(c) });
+        b.onclick = () => { input.value = answers[id] = hu(c); update(); };
+        row.append(b);
+      });
+      box.append(make("label", { htmlFor: id, textContent: hu(q) }), input, row);
+      return box;
+    }));
+  }
 
-  copyBtn.addEventListener("click", async () => {
-    const text = out.textContent;
+  function build(key) {
+    const t = TYPES[key];
+    let done = 0;
+    const details = t.qs.map(([q, chips], i) => {
+      let a = (answers[key + i] || "").trim();
+      if (!a) return "";
+      done++;
+      // A javaslatgombok válaszait lefordítjuk a prompt nyelvére
+      const chip = chips.split(";").find((c) => hu(c) === a);
+      if (chip) a = tr(chip);
+      return `- ${tr(q).replace("?", "")}: ${a}`;
+    }).filter(Boolean);
+
+    const parts = [
+      tr(t.role),
+      `## ${tr("Feladat|Task")}\n${idea.value.trim()}`,
+      details.length ? `## ${tr("Részletek|Details")}\n${details.join("\n")}` : "",
+      `## ${tr("Elvárások|Requirements")}\n- ${tr(t.must)}\n- ${tr("Csak azt készítsd el, amit kértem.|Only do what I asked for.")}\n- ${tr("Ha lényeges adat hiányzik, előbb kérdezz rá.|If something essential is missing, ask me first.")}`,
+      `## ${tr("A válasz formája|Response format")}\n${tr(t.out)}\n${tr("Válaszolj magyarul.|Reply in English.")}`
+    ];
+    return { text: parts.filter(Boolean).join("\n\n"), done, total: t.qs.length };
+  }
+
+  function update() {
+    const key = current();
+    if (key !== shown) renderQuestions(key);
+    document.querySelectorAll("[data-type]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.type === key));
+    const ready = idea.value.trim() !== "";
+    const { text, done, total } = build(key);
+    out.textContent = ready ? text : "Kezdd el írni az ötleted, és itt megjelenik a prompt.";
+    copy.disabled = !ready;
+    $("#fill").style.width = ready ? 40 + (60 * done) / total + "%" : "0";
+    $("#hint").textContent = !ready ? "Még üres." : done === total ? "Minden részlet megvan." : `Még ${total - done} kérdés teheti pontosabbá.`;
+    $("#status").textContent = "";
+  }
+
+  idea.addEventListener("input", update);
+  document.querySelectorAll("[data-lang]").forEach((b) => {
+    b.onclick = () => {
+      lang = Number(b.dataset.lang);
+      document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      update();
+    };
+  });
+  $("#reset").onclick = () => {
+    idea.value = ""; answers = {}; picked = shown = null;
+    update();
+    idea.focus();
+  };
+  copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "Kimásolva a vágólapra.";
+      await navigator.clipboard.writeText(out.textContent);
+      $("#status").textContent = "Kimásolva a vágólapra.";
     } catch (e) {
-      const range = document.createRange();
-      range.selectNodeContents(out);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      status.textContent = "A másolás nem sikerült, a szöveg ki van jelölve. Nyomd meg a Ctrl+C-t.";
+      getSelection().selectAllChildren(out);
+      $("#status").textContent = "Nyomj Ctrl+C-t a kijelölt szöveg másolásához.";
     }
-  });
+  };
+  update();
 })();
