@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Programozó portfólió – webfejlesztés, kreatív projektek és folyamatos fejlődés." />
   <meta name="theme-color" content="#090d18" />
-  <title>Fejlesztői portfólió</title>
+  <title>Crazzys – fejlesztői portfólió</title>
+  <meta property="og:title" content="Crazzys – fejlesztői portfólió" />
+  <meta property="og:description" content="Webes és Python projektek egy kezdő fejlesztőtől." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%23b66cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090d18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="cookie.css" />
-  <link rel="stylesheet" href="python-projects.css?v=3" />
+  <link rel="stylesheet" href="python-projects.css?v=4" />
   <script src="cookie.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -20,7 +22,7 @@
       <a class="brand" href="#home" aria-label="Kezdőlap"><span class="brand-mark">C.</span><span>crazzys<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" aria-label="Menü megnyitása" aria-expanded="false"><span></span><span></span></button>
       <div class="nav-links">
-        <a href="#about">Rólam</a><a href="#skills">Készségek</a><a href="#projects">Projektek</a><a href="#python">Python Projektek</a><a href="#games">Játékaim</a><a href="#contact" class="nav-cta">Kapcsolat <span>↗</span></a>
+        <a href="#about">Rólam</a><a href="#skills">Készségek</a><a href="#projects">Projektek</a><a href="#python">Python projektek</a><a href="#games">Játékaim</a><a href="#contact" class="nav-cta">Kapcsolat <span>↗</span></a>
       </div>
     </nav>
   </header>
@@ -29,7 +31,7 @@
     <section class="hero container" id="home">
       <div class="hero-copy reveal">
         <div class="eyebrow"><span class="status-dot"></span> Folyamatosan tanulok és fejlődök</div>
-        <p class="hero-kicker">SZIA, A PORTFÓLIÓMÓN</p>
+        <p class="hero-kicker">SZIA, ÜDV A PORTFÓLIÓMON</p>
         <h1>Ötletekből<br><span class="gradient-text">működő dolgok.</span></h1>
         <p class="hero-lead">Kezdő fejlesztő vagyok, akit érdekel a webfejlesztés, a programozás és az, hogyan lehet egy egyszerű ötletből igényes digitális élményt készíteni.</p>
         <div class="hero-actions">
@@ -62,7 +64,7 @@
     <section class="about section container" id="about">
       <div class="section-label reveal"><span>01</span> / RÓLAM</div>
       <div class="about-grid">
-        <div class="about-heading reveal"><p class="mini-label">KÍVÁNCSISÁGBÓL KARRIER</p><h2>Mindig van<br>mit <span class="gradient-text">felfedezni</span></h2></div>
+        <div class="about-heading reveal"><p class="mini-label">KÍVÁNCSISÁGBÓL KARRIER</p><h2>Mindig van<br>mit <span class="gradient-text">felfedezni.</span></h2></div>
         <div class="about-text reveal"><p class="large-copy">Számomra a programozás nem csak kódírás. Problémamegoldás, kreativitás és rengeteg apró siker, amiből idővel valami nagyobb épül.</p><p>Jelenleg főként HTML-lel és CSS-sel foglalkozom, emellett Pythonban is fejlesztem a tudásomat. Szeretek önállóan kísérletezni, új dolgokat kipróbálni, és minden projektnél tanulni valami újat.</p><div class="about-facts"><div><strong>5</strong><span>Folyamatos tanulás</span></div><div><strong>12</strong><span>Gyakorlati projektek</span></div><div><strong>14</strong><span>Kreatív problémamegoldás</span></div></div></div>
       </div>
     </section>
@@ -70,7 +72,7 @@
     <section class="skills section" id="skills">
       <div class="container">
         <div class="section-label reveal"><span>02</span> / KÉSZSÉGEK</div>
-        <div class="section-heading reveal"><div><p class="mini-label">AMIVEL DOLGOZOM</p><h2>Eszközök a<br><span class="gradient-text">mindennapokhoz</span></h2></div><p class="heading-note">A tudás folyamatosan fejlődik. Ezek azok a technológiák és területek, amelyekkel jelenleg foglalkozom.</p></div>
+        <div class="section-heading reveal"><div><p class="mini-label">AMIVEL DOLGOZOM</p><h2>Eszközök a<br><span class="gradient-text">mindennapokhoz.</span></h2></div><p class="heading-note">A tudás folyamatosan fejlődik. Ezek azok a technológiák és területek, amelyekkel jelenleg foglalkozom.</p></div>
         <div class="skill-grid">
           <article class="skill-card featured reveal"><div class="skill-icon">&lt;/&gt;</div><div class="skill-number">01</div><h3>HTML & CSS</h3><p>Reszponzív oldalak, elrendezések, animációk és modern felhasználói felületek.</p><div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div><div class="skill-bar"><i style="--level:78%"></i></div><small>JELENLEGI FÓKUSZ</small></article>
           <article class="skill-card reveal"><div class="skill-icon python-icon">Py</div><div class="skill-number">02</div><h3>Python</h3><p>Alapvető programozási logika, ciklusok, elágazások, listák és kisebb programok.</p><div class="skill-tags"><span>Python</span><span>Alapok</span></div><div class="skill-bar"><i style="--level:42%"></i></div><small>FEJLŐDŐ TERÜLET</small></article>
@@ -82,25 +84,25 @@
 
     <section class="projects section container" id="projects">
       <div class="section-label reveal"><span>03</span> / PROJEKTEK</div>
-      <div class="section-heading reveal"><div><p class="mini-label">AMIT EDDIG ÉPÍTETTEM</p><h2>Kis lépések,<br><span class="gradient-text">valódi projektek</span></h2></div><p class="heading-note">Minden projekt egy újabb lehetőség arra, hogy kipróbáljak valamit, és jobb fejlesztővé váljak.</p></div>
+      <div class="section-heading reveal"><div><p class="mini-label">AMIT EDDIG ÉPÍTETTEM</p><h2>Kis lépések,<br><span class="gradient-text">valódi projektek.</span></h2></div><p class="heading-note">Minden projekt egy újabb lehetőség arra, hogy kipróbáljak valamit, és jobb fejlesztővé váljak.</p></div>
       <div class="project-list">
         <article class="project-card reveal">
-          <div class="project-visual project-visual-one"><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>modern-csapat.hu</span></div><div class="mock-site"><div class="mock-nav"><b>MC.</b><span>KEZDŐLAP　 SZOLGÁLTATÁSOK　 KAPCSOLAT</span></div><div class="mock-content"><small>EGYÜTT TÖBBET ÉRHETÜNK EL</small><strong>Modern<br>Csapat<span>.</span></strong><div class="mock-button"></div></div></div></div><span class="visual-index">PROJECT / 01</span></div>
-          <div class="project-info"><div class="project-topline"><span>WEBFEJLESZTÉS</span><span>2026</span></div><h3>Modern Csapat</h3><p>Egy modern, Bootstrap-alapú bemutatkozó weboldal, animált háttérrel, navigációval és űrlapellenőrzéssel.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div><a class="project-link" href="https://crazzystime.github.io/" target="_blank" rel="noreferrer">Helyi gyakorlóprojekt <span>✦</span></a></div>
+          <div class="project-visual project-visual-three"><div class="terminal-window"><div class="terminal-head"><span>● ● ●</span><span>prompt mester — böngésző</span></div><div class="terminal-body"><p><b>&gt;</b> csinálj egy weboldalt a kutyaiskolámnak</p><p class="terminal-muted">Prompt építése...</p><p><b>&gt;</b> Cél · Részletek · Elvárások</p><p class="terminal-answer">✦ Kész: másolható, strukturált prompt!</p><p class="terminal-cursor">_</p></div></div><span class="visual-index">PROJECT / 01</span></div>
+          <div class="project-info"><div class="project-topline"><span>WEBES ALKALMAZÁS / PROMPT ENGINEERING</span><span>2026</span></div><h3>Prompt Mester</h3><p>Nyers ötletből strukturált, másolható AI promptot készítő eszköz. Felismeri a feladat típusát, felépíti a promptot, és megmondja, mit érdemes még pontosítani. Teljesen a böngészőben fut.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Prompt engineering</span></div><a class="project-link" href="prompt-engineer.html">Kipróbálom <span>↗</span></a></div>
         </article>
         <article class="project-card reverse reveal">
           <div class="project-visual project-visual-two"><div class="link-window"><div class="link-window-head"><span>LINK MASTER</span><span>•••</span></div><div class="link-logo">L<span>M</span></div><div class="link-lines"><i></i><i></i><i></i></div><div class="link-login">BEJELENTKEZÉS</div></div><span class="visual-index">PROJECT / 02</span></div>
           <div class="project-info"><div class="project-topline"><span>WEBES ALKALMAZÁS</span><span>2025</span></div><h3>Link Master</h3><p>Korábbi gyakorlóprojekt, amelyben az oldalak felépítésével, a navigációval és az alapvető webes megoldásokkal kísérleteztem.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Webdesign</span></div><a class="project-link" href="https://crazzystime.github.io/Link-Master/login.html" target="_blank" rel="noreferrer">Projekt megtekintése <span>↗</span></a></div>
         </article>
         <article class="project-card reveal">
-          <div class="project-visual project-visual-three"><div class="terminal-window"><div class="terminal-head"><span>● ● ●</span><span>prompt mester — böngésző</span></div><div class="terminal-body"><p><b>&gt;</b> csinálj egy weboldalt a kutyaiskolámnak</p><p class="terminal-muted">Prompt építése...</p><p><b>&gt;</b> &lt;role&gt; &lt;objective&gt; &lt;constraints&gt;</p><p class="terminal-answer">✦ Kész: másolható, strukturált prompt!</p><p class="terminal-cursor">_</p></div></div><span class="visual-index">PROJECT / 03</span></div>
-          <div class="project-info"><div class="project-topline"><span>WEBES ALKALMAZÁS / PROMPT ENGINEERING</span><span>2026</span></div><h3>Prompt Mester</h3><p>Nyers ötletből strukturált, másolható AI promptot készítő eszköz. Felismeri a feladat típusát, felépíti a promptot, és megmondja, mit érdemes még pontosítani. Teljesen a böngészőben fut.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Prompt engineering</span></div><a class="project-link" href="prompt-engineer.html">Kipróbálom <span>↗</span></a></div>
+          <div class="project-visual project-visual-one"><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>modern-csapat.hu</span></div><div class="mock-site"><div class="mock-nav"><b>MC.</b><span>KEZDŐLAP　 SZOLGÁLTATÁSOK　 KAPCSOLAT</span></div><div class="mock-content"><small>EGYÜTT TÖBBET ÉRHETÜNK EL</small><strong>Modern<br>Csapat<span>.</span></strong><div class="mock-button"></div></div></div></div><span class="visual-index">PROJECT / 03</span></div>
+          <div class="project-info"><div class="project-topline"><span>WEBFEJLESZTÉS</span><span>2026</span></div><h3>Modern Csapat</h3><p>Egy modern, Bootstrap-alapú bemutatkozó weboldal, animált háttérrel, navigációval és űrlapellenőrzéssel.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div><a class="project-link" href="https://crazzystime.github.io/" target="_blank" rel="noreferrer">Helyi gyakorlóprojekt <span>✦</span></a></div>
         </article>
       </div>
 
       <div class="py-category" id="python">
         <div class="section-label reveal"><span>04</span> / PYTHON PROJEKTEK</div>
-        <div class="section-heading reveal"><div><p class="mini-label">KIMÁSOLHATÓ SCRIPTEK</p><h2>Python<br><span class="gradient-text">projektjeim</span></h2></div><p class="heading-note">Kisebb Python programok, amelyeket egy kattintással kimásolhatsz és futtathatsz a gépeden.</p></div>
+        <div class="section-heading reveal"><div><p class="mini-label">KIMÁSOLHATÓ SCRIPTEK</p><h2>Python<br><span class="gradient-text">projektjeim.</span></h2></div><p class="heading-note">Kisebb Python programok, amelyeket egy kattintással kimásolhatsz és futtathatsz a gépeden.</p></div>
         <div class="py-grid">
           <article class="py-card reveal">
             <div class="py-win">
@@ -109,14 +111,14 @@
 <span class="t-k">import</span> random
 
 window = tk.Tk()
-window.title(<span class="t-s">"Snake Game"</span>)
+window.title(<span class="t-s">"Kocka game"</span>)
 
-canvas = tk.Canvas(window, width=<span class="t-n">1920</span>, height=<span class="t-n">1080</span>, bg=<span class="t-s">"black"</span>)
+canvas = tk.Canvas(window, width=<span class="t-n">800</span>, height=<span class="t-n">600</span>, bg=<span class="t-s">"black"</span>)
 canvas.pack()
 
 player = canvas.create_rectangle(<span class="t-n">140</span>, <span class="t-n">130</span>, <span class="t-n">200</span>, <span class="t-n">180</span>, fill=<span class="t-s">"blue"</span>)
 ball = canvas.create_oval(<span class="t-n">300</span>, <span class="t-n">200</span>, <span class="t-n">340</span>, <span class="t-n">240</span>, fill=<span class="t-s">"red"</span>)
-text = canvas.create_text(<span class="t-n">790</span>, <span class="t-n">40</span>, text=<span class="t-s">"Points: 0"</span>, fill=<span class="t-s">"blue"</span>, font=(<span class="t-s">"Comic sans"</span>, <span class="t-n">25</span>))
+text = canvas.create_text(<span class="t-n">400</span>, <span class="t-n">40</span>, text=<span class="t-s">"Score: 0"</span>, fill=<span class="t-s">"blue"</span>, font=(<span class="t-s">"Comic sans"</span>, <span class="t-n">25</span>))
 
 score = <span class="t-n">0</span>
 
@@ -129,8 +131,8 @@ score = <span class="t-n">0</span>
         score += <span class="t-n">2</span>
         canvas.itemconfig(text, text=<span class="t-s">f"Score: {score}"</span>)
 
-        new_x = random.randint(<span class="t-n">0</span>, <span class="t-n">700</span>)
-        new_y = random.randint(<span class="t-n">0</span>, <span class="t-n">400</span>)
+        new_x = random.randint(<span class="t-n">0</span>, <span class="t-n">760</span>)
+        new_y = random.randint(<span class="t-n">60</span>, <span class="t-n">560</span>)
         canvas.coords(ball, new_x, new_y, new_x + <span class="t-n">40</span>, new_y + <span class="t-n">40</span>)
 
 <span class="t-k">def</span> move_player(event):
@@ -165,7 +167,7 @@ window.mainloop()
 
 desktop = os.path.join(os.path.expanduser(<span class="t-s">"~"</span>), <span class="t-s">"Desktop"</span>)
 
-answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozni egy csomagot? (igen/nem): "</span>).lower()
+answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozni egy mappát? (igen/nem): "</span>).strip().lower()
 
 <span class="t-k">if</span> answer == <span class="t-s">"igen"</span>:
     folder = os.path.join(desktop, <span class="t-s">"NEW"</span>)
@@ -176,9 +178,9 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
     <span class="t-k">with</span> <span class="t-f">open</span>(file_path, <span class="t-s">"w"</span>, encoding=<span class="t-s">"utf-8"</span>) <span class="t-k">as</span> file:
         file.write(<span class="t-s">"Ez az első automatikusan létrehozott fájlom!"</span>)
 
-    <span class="t-f">print</span>(<span class="t-s">"A csomag sikeresen létrejött!"</span>)
+    <span class="t-f">print</span>(<span class="t-s">"A mappa sikeresen létrejött!"</span>)
 
-    open_file = <span class="t-f">input</span>(<span class="t-s">"Szeretnéd megnyitni a TXT fájlt? (igen/nem): "</span>).lower()
+    open_file = <span class="t-f">input</span>(<span class="t-s">"Szeretnéd megnyitni a TXT fájlt? (igen/nem): "</span>).strip().lower()
 
     <span class="t-k">if</span> open_file == <span class="t-s">"igen"</span>:
         os.startfile(file_path)
@@ -191,7 +193,7 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
         <span class="t-f">print</span>(<span class="t-s">"Érvénytelen válasz!"</span>)
 
 <span class="t-k">elif</span> answer == <span class="t-s">"nem"</span>:
-    <span class="t-f">print</span>(<span class="t-s">"Nem hoztunk létre csomagot."</span>)
+    <span class="t-f">print</span>(<span class="t-s">"Nem hoztunk létre mappát."</span>)
 
 <span class="t-k">else</span>:
     <span class="t-f">print</span>(<span class="t-s">"Érvénytelen válasz!"</span>)
@@ -200,7 +202,7 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
             <div class="py-body">
               <div class="py-meta"><span class="py-num">02</span><span>AUTOMATIZÁLÁS · KONZOL</span></div>
               <h3>File creator</h3>
-              <p>Kis konzolos program: kérésedre létrehoz egy NEW mappát az Asztalon egy TXT fájllal, és ha szeretnéd, meg is nyitja.</p>
+              <p>Kis konzolos program: kérésedre létrehoz egy NEW mappát az Asztalon egy TXT fájllal, és ha szeretnéd, meg is nyitja (Windows).</p>
               <div class="py-tags"><span>Python</span><span>os</span><span>Fájlkezelés</span></div>
               <div class="py-actions"><button type="button" class="py-toggle" aria-expanded="false" aria-controls="code-creator">Teljes kód</button><button type="button" class="py-copy" data-copy-code="code-creator" aria-live="polite">Másolás</button></div>
             </div>
@@ -226,7 +228,7 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
 
       <div class="py-category" id="games">
         <div class="section-label reveal"><span>05</span> / JÁTÉKAIM</div>
-        <div class="section-heading reveal"><div><h2><span class="gradient-text">Játékaim, a mindennapjaimban</span></h2></div></div>
+        <div class="section-heading reveal"><div><h2><span class="gradient-text">Játékaim, a mindennapjaimban.</span></h2></div></div>
         <div class="game-grid reveal">
           <article class="game-card">
             <div class="game-img"><span aria-hidden="true">🎮</span><img src="images/rocket-league.jpg" alt="Rocket League" loading="lazy" onerror="this.remove()"></div>
@@ -247,39 +249,12 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
         </div>
       </div>
 
-      <!-- GAME POPUP -->
-<div class="game-modal" id="gameModal" hidden>
-  <div class="game-modal-panel">
-
-    <div class="game-modal-header">
-      <div>
-        <span class="mini-label">GAMING PROFILE</span>
-        <h2>Játékaim, a mindennapjaimban<span class="gradient-text">.</span></h2>
-      </div>
-
-      <button class="game-modal-close" id="gameModalClose" aria-label="Bezárás">
-        &times;
-      </button>
-    </div>
-
-    <div class="game-modal-grid" id="gameModalGrid">
-      <!-- A játékokat JavaScript tölti be -->
-    </div>
-
-    <div class="game-modal-footer">
-      <span>CRAZZYS. / GAMING</span>
-      <span>KATTINTS EGY JÁTÉKRA A FÓKUSZVÁLTÁSHOZ</span>
-    </div>
-
-  </div>
-</div>
-
     </section>
 
     <section class="journey section">
       <div class="container journey-inner">
         <div class="journey-side reveal"><div class="section-label"><span>06</span> / A KÖVETKEZŐ LÉPÉS</div><ul class="goal-list" aria-label="Következő céljaim"><li class="done"><b>Első projektek publikálása</b><small>GITHUB PAGES · KÉSZ</small></li><li class="now"><b>JavaScript elmélyítése</b><small>FOLYAMATBAN</small></li><li><b>Összetettebb Python programok</b><small>KÖVETKEZŐ</small></li><li><b>Saját játékom</b><small>TERV</small></li></ul></div>
-        <div class="journey-content reveal"><p class="mini-label">A FEJLŐDÉS NEM ÁLL MEG</p><h2>Ez még csak<br><span class="gradient-text">a kezdet</span></h2><p>A célom, hogy egyre összetettebb projekteket készítsek, elmélyítsem a JavaScript- és Python-tudásomat, és idővel teljes értékű fejlesztővé váljak.</p><div class="journey-line"><span></span><span></span><span></span><span></span></div><div class="journey-labels"><span>ALAPOK</span><span>GYAKORLÁS</span><span>ÖNÁLLÓ PROJEKTEK</span><span>FEJLŐDÉS</span></div></div>
+        <div class="journey-content reveal"><p class="mini-label">A FEJLŐDÉS NEM ÁLL MEG</p><h2>Ez még csak<br><span class="gradient-text">a kezdet.</span></h2><p>A célom, hogy egyre összetettebb projekteket készítsek, elmélyítsem a JavaScript- és Python-tudásomat, és idővel teljes értékű fejlesztővé váljak.</p><div class="journey-line"><span></span><span></span><span></span><span></span></div><div class="journey-labels"><span>ALAPOK</span><span>GYAKORLÁS</span><span>ÖNÁLLÓ PROJEKTEK</span><span>FEJLŐDÉS</span></div></div>
       </div>
     </section>
 
@@ -287,12 +262,12 @@ answer = <span class="t-f">input</span>(<span class="t-s">"Szeretnél létrehozn
       <div class="section-label reveal"><span>07</span> / KAPCSOLAT</div>
       <div class="contact-panel reveal"><div class="contact-orb"></div><p class="mini-label">VAN EGY JÓ ÖTLETED?</p><h2>Építsünk<br><span class="gradient-text">valami menőt.</span></h2><p class="contact-copy">Ha kérdésed van, vagy csak megnéznéd a munkáimat, keress bátran az alábbi elérhetőségeken.</p><div class="contact-actions"><a class="button button-primary"
    href="https://mail.google.com/mail/?view=cm&to=adika.szalay@gmail.com"
-   target="_blank">
+   target="_blank" rel="noreferrer">
     E-mail küldése <span>↗</span>
 </a><a class="social-link" href="https://github.com/CrazzysTime" target="_blank" rel="noreferrer">GitHub profil <span>↗</span></a><a class="social-link" href="https://www.paypal.com/paypalme/crazzystime" target="_blank" rel="noreferrer">Támogatás <span>↗</span></a></div></div>
     </section>
   </main>
 
-  <footer class="footer container"><a class="brand" href="#home"><span class="brand-mark">C.</span><span>crazzys<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> CRAZZYS — MINDEN JOG FENNTARTVA</span><span class="footer-legal"><a href="adatkezeles">ADATKEZELÉS</a> · <button type="button" class="cookie-link" data-cookie-settings>SÜTI BEÁLLÍTÁSOK</button></span><a href="#home" class="back-top">VISSZA A TETEJÉRE ↑</a></footer>
+  <footer class="footer container"><a class="brand" href="#home"><span class="brand-mark">C.</span><span>crazzys<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> CRAZZYS — MINDEN JOG FENNTARTVA</span><span class="footer-legal"><a href="adatkezeles.html">ADATKEZELÉS</a> · <button type="button" class="cookie-link" data-cookie-settings>SÜTI BEÁLLÍTÁSOK</button></span><a href="#home" class="back-top">VISSZA A TETEJÉRE ↑</a></footer>
 </body>
 </html>
